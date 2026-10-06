@@ -1,6 +1,3 @@
-// private
-const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
-
 // public
 export function getToday() {
   // 2026-09-25
@@ -10,10 +7,14 @@ export function getToday() {
 
 // public
 export function todayDisplayDate(): string {
-  // '2026-08-01' -> [2026, 8, 1]
-  const [year, month, day] = getToday().split('-').map(Number);
-  
-  const date = new Date(year, month - 1, day);
+  const now = new Date();
 
-  return `${month}월 ${day}일 ${WEEKDAYS[date.getDay()]}요일`;
+  const formattedDate = new Intl.DateTimeFormat('ko-KR', {
+    month: 'long',  // "10월"
+    day: 'numeric', // "6일"
+    weekday: 'long' // "화요일"
+  }).format(now);
+
+  return formattedDate;
+  // 출력 결과: "10월 6일 화요일"
 }
