@@ -115,7 +115,7 @@ export default function Index() {
         </Text>
       </View>
 
-      {/* 메인: 게임 영역*/}
+      {/* 메인: 게임 영역 */}
       <PuzzleModule
         defaultBoard={data.puzzleData.grid}
         captions={data.puzzleData.captions}
