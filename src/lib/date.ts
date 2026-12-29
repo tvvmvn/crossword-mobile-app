@@ -15,6 +15,6 @@ export function todayDisplayDate(): string {
     weekday: 'long' // "화요일"
   }).format(now);
 
-  return formattedDate;
   // 출력 결과: "10월 6일 화요일"
+  return formattedDate;
 }
